@@ -8,13 +8,15 @@ export async function GET(req: Request) {
   }
   const [users, leads] = await Promise.all([listUsers(), listLeads()])
   // Strip password hashes from the export: a backup never needs them in the clear
-  const safeUsers = users.map(({ password_hash: _ph, ...u }) => u)
+  const safeUsers = users.items.map(u => ({ ...u, password_hash: undefined }))
+  const unreadable = { users: users.unreadable, leads: leads.unreadable }
+  const suffix = unreadable.users || unreadable.leads ? '-INCOMPLETE' : ''
   return new NextResponse(
-    JSON.stringify({ exported_at: new Date().toISOString(), users: safeUsers, leads }, null, 2),
+    JSON.stringify({ exported_at: new Date().toISOString(), unreadable, users: safeUsers, leads: leads.items }, null, 2),
     {
       headers: {
         'Content-Type': 'application/json',
-        'Content-Disposition': `attachment; filename="futurevoices-backup-${new Date().toISOString().slice(0, 10)}.json"`,
+        'Content-Disposition': `attachment; filename="futurevoices-backup-${new Date().toISOString().slice(0, 10)}${suffix}.json"`,
       },
     }
   )

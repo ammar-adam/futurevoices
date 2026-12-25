@@ -54,5 +54,10 @@ export async function getCurrentUser(): Promise<PortalUser | null> {
   const jar = await cookies()
   const email = verifySessionToken(jar.get(COOKIE)?.value)
   if (!email) return null
-  return getUserByEmail(email)
+  try {
+    return await getUserByEmail(email)
+  } catch (err) {
+    console.error('Session user could not be read', err)
+    return null
+  }
 }

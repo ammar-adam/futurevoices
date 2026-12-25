@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getUserByEmail, saveUser, saveLead, type PortalUser, type Lead } from '@/lib/db'
+import { createUser, saveLead, type PortalUser, type Lead } from '@/lib/db'
 import { hashPassword, createSessionToken, sessionCookie } from '@/lib/auth'
 import { randomUUID } from 'crypto'
 
@@ -15,10 +15,6 @@ export async function POST(req: Request) {
   }
 
   const normEmail = String(email).trim().toLowerCase()
-  if (await getUserByEmail(normEmail)) {
-    return NextResponse.json({ error: 'An account with this email already exists. Try signing in.' }, { status: 409 })
-  }
-
   const user: PortalUser = {
     id: randomUUID(),
     email: normEmail,
@@ -31,7 +27,16 @@ export async function POST(req: Request) {
       program: String(program ?? '').trim(),
     }],
   }
-  await saveUser(user)
+  let created: boolean
+  try {
+    created = await createUser(user)
+  } catch (err) {
+    console.error('Signup could not reach storage', err)
+    return NextResponse.json({ error: 'Could not create your account. Please try again.' }, { status: 503 })
+  }
+  if (!created) {
+    return NextResponse.json({ error: 'An account with this email already exists. Try signing in.' }, { status: 409 })
+  }
 
   const lead: Lead = {
     id: randomUUID(),
