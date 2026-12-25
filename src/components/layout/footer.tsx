@@ -39,7 +39,7 @@ export function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 md:gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Link href="/" className="inline-block mb-5">
-              <Image src="/brand/fv-wordmark-white.png" alt="Future Voices" width={190} height={70} />
+              <Image src="/brand/fv-wordmark-white-768.png" alt="Future Voices" width={190} height={70} />
             </Link>
             <p className="text-sm text-white/55 leading-relaxed max-w-xs">
               A small school for young speakers, based in {LOCATION}.
