@@ -1,22 +1,3 @@
-export type UserRole = 'parent' | 'coach' | 'admin'
-
-export interface Profile {
-  id: string
-  email: string
-  full_name: string
-  role: UserRole
-  created_at: string
-}
-
-export interface Child {
-  id: string
-  parent_id: string
-  full_name: string
-  date_of_birth: string
-  age: number
-  created_at: string
-}
-
 export interface Program {
   id: string
   name: string
@@ -30,66 +11,6 @@ export interface Program {
   capacity: number
   duration_weeks: number
   color: string
-}
-
-export interface Cohort {
-  id: string
-  program_id: string
-  program?: Program
-  timezone: string
-  day_of_week: number // 0=Sun, 1=Mon...
-  time_local: string // "17:00"
-  starts_at: string // ISO date
-  ends_at: string
-  zoom_link?: string
-  is_active: boolean
-}
-
-export interface Enrollment {
-  id: string
-  child_id: string
-  child?: Child
-  cohort_id: string
-  cohort?: Cohort
-  status: 'pilot' | 'active' | 'paused' | 'cancelled'
-  pilot_started_at?: string
-  pilot_ends_at?: string
-  stripe_subscription_id?: string
-  created_at: string
-}
-
-export interface ScheduledClass {
-  id: string
-  cohort_id: string
-  cohort?: Cohort
-  scheduled_at: string
-  zoom_link?: string
-  notes?: string
-}
-
-export interface Attendance {
-  id: string
-  class_id: string
-  enrollment_id: string
-  attended: boolean
-}
-
-export interface CoachNote {
-  id: string
-  class_id: string
-  child_id: string
-  child?: Child
-  coach_id: string
-  note: string
-  created_at: string
-}
-
-export interface Consent {
-  id: string
-  child_id: string
-  type: 'coppa' | 'media_release' | 'privacy'
-  signed_at: string
-  signed_by: string
 }
 
 export const PROGRAMS: Program[] = [

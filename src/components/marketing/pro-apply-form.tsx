@@ -25,13 +25,14 @@ const HEAR_ABOUT = [
 ]
 
 export function ProApplyForm() {
-  const [submitted, setSubmitted] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
   const [isMinor, setIsMinor] = useState<boolean | null>(null)
   const [track, setTrack] = useState('')
   const [experience, setExperience] = useState('')
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    setStatus('sending')
     const data = new FormData(e.currentTarget)
     const trackLabel = TRACKS.find(t => t.value === track)?.label ?? ''
     const expLabel = EXPERIENCE_LEVELS.find(l => l.value === experience)?.label ?? ''
@@ -55,10 +56,10 @@ export function ProApplyForm() {
         message,
       }),
     }).catch(() => null)
-    if (res?.ok) setSubmitted(true)
+    setStatus(res?.ok ? 'done' : 'error')
   }
 
-  if (submitted) {
+  if (status === 'done') {
     return (
       <div className="text-center py-16">
         <div className="flex h-16 w-16 items-center justify-center rounded-full mx-auto mb-6" style={{ background: 'var(--color-cream-200)' }}>
@@ -193,13 +194,12 @@ export function ProApplyForm() {
             </button>
           ))}
         </div>
-        <input type="hidden" name="track" value={track} required />
       </fieldset>
 
       {/* Target date */}
       <label className="flex flex-col gap-1.5">
         <span className="text-xs font-semibold text-ink-500 uppercase tracking-wider">Target date <span className="text-red-400">*</span></span>
-        <span className="text-xs text-ink-500/70 -mt-0.5">Competition date, application deadline, or "no fixed date"</span>
+        <span className="text-xs text-ink-500/70 -mt-0.5">Competition date, application deadline, or &quot;no fixed date&quot;</span>
         <input
           required
           name="target_date"
@@ -229,7 +229,6 @@ export function ProApplyForm() {
             </button>
           ))}
         </div>
-        <input type="hidden" name="experience" value={experience} required />
       </fieldset>
 
       {/* How did you hear */}
@@ -249,10 +248,17 @@ export function ProApplyForm() {
         size="lg"
         className="w-full sm:w-auto sm:self-start"
         style={{ background: 'var(--gold)', color: 'white' }}
+        loading={status === 'sending'}
         disabled={!track || !experience || isMinor === null}
       >
         Submit Application <ArrowRight size={18} />
       </Button>
+      {status === 'error' && (
+        <p role="alert" className="text-sm text-red-600">
+          Something went wrong. Email us at{' '}
+          <a href="mailto:hello@futurevoices.co" className="underline">hello@futurevoices.co</a>
+        </p>
+      )}
     </form>
   )
 }

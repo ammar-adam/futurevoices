@@ -1,4 +1,4 @@
-import { listLeads, listUsers } from '@/lib/db'
+import { countUsers, listLeads } from '@/lib/db'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,7 +16,7 @@ export default async function AdminLeadsPage({
     )
   }
 
-  const [leads, users] = await Promise.all([listLeads(), listUsers()])
+  const [{ items: leads, unreadable }, users] = await Promise.all([listLeads(), countUsers()])
 
   return (
     <div className="min-h-screen bg-cream">
@@ -31,11 +31,17 @@ export default async function AdminLeadsPage({
           </a>
         </div>
         <p className="text-sm text-ink-500 mb-10">
-          {leads.length} lead{leads.length === 1 ? '' : 's'} · {users.length} portal account{users.length === 1 ? '' : 's'}
+          {leads.length} lead{leads.length === 1 ? '' : 's'} · {users} portal account{users === 1 ? '' : 's'}
         </p>
 
+        {unreadable > 0 && (
+          <p className="text-sm text-red-600 mb-6">
+            {unreadable} lead{unreadable === 1 ? '' : 's'} could not be read and {unreadable === 1 ? 'is' : 'are'} missing below.
+          </p>
+        )}
+
         <div className="flex flex-col gap-4">
-          {leads.length === 0 && <p className="text-ink-500 text-sm">Nothing yet. Share the site!</p>}
+          {leads.length === 0 && unreadable === 0 && <p className="text-ink-500 text-sm">Nothing yet. Share the site!</p>}
           {leads.map(l => (
             <div key={l.id} className="bg-white border border-ink/10 rounded-xl p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
