@@ -23,7 +23,8 @@ function readPostFile(file: string) {
   return {
     slug,
     title: String(data.title ?? slug),
-    date: String(data.date ?? ''),
+    // YAML turns an unquoted date into a Date, which would sort by weekday name as text.
+    date: data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date ?? ''),
     summary: String(data.summary ?? ''),
     content,
   }
@@ -54,5 +55,5 @@ export function getPost(slug: string): Post | null {
 export function formatDate(iso: string): string {
   const d = new Date(iso)
   if (Number.isNaN(d.getTime())) return iso
-  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 }
