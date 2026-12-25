@@ -36,8 +36,8 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="text-lg font-bold text-[#14172B] mb-3">Children's privacy (COPPA & PIPEDA)</h2>
-              <p>We take children's privacy seriously. We collect the minimum information necessary to run the program. For children under 13, we require verified parental consent before collecting any personal information. We comply with the Children's Online Privacy Protection Act (COPPA) and Canada's Personal Information Protection and Electronic Documents Act (PIPEDA).</p>
+              <h2 className="text-lg font-bold text-[#14172B] mb-3">Children&apos;s privacy (COPPA & PIPEDA)</h2>
+              <p>We take children&apos;s privacy seriously. We collect the minimum information necessary to run the program. For children under 13, we require verified parental consent before collecting any personal information. We comply with the Children&apos;s Online Privacy Protection Act (COPPA) and Canada&apos;s Personal Information Protection and Electronic Documents Act (PIPEDA).</p>
             </section>
 
             <section>
