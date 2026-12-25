@@ -12,11 +12,10 @@
   "dependencies": {
     "@vercel/blob": "^2.6.1",
     "clsx": "^2.1.1",
-    "date-fns": "^4.4.0",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.21.0",
     "marked": "^18.0.11",
-    "next": "16.2.9",
+    "next": "16.5.3",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "tailwind-merge": "^3.6.0"
@@ -27,7 +26,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.9",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
