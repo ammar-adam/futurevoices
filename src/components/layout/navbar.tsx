@@ -39,7 +39,7 @@ export function Navbar({ overHero = false }: { overHero?: boolean }) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-[4.5rem]">
         <Link href="/" className="flex items-center gap-3">
           <Image
-            src="/brand/fv-monogram-black.png"
+            src="/brand/fv-monogram-black-192.png"
             alt="Future Voices"
             width={34}
             height={34}

@@ -15,7 +15,7 @@ export default async function DashboardPage() {
       <header className="bg-ink">
         <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
-            <Image src="/brand/fv-wordmark-white.png" alt="Future Voices" width={120} height={44} />
+            <Image src="/brand/fv-wordmark-white-768.png" alt="Future Voices" width={120} height={44} />
           </Link>
           <LogoutButton />
         </div>

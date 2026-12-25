@@ -18,7 +18,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
       {/* Brand panel */}
       <div className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-ink text-white p-12">
         <Link href="/" className="relative inline-block">
-          <Image src="/brand/fv-wordmark-white.png" alt="Future Voices" width={150} height={55} />
+          <Image src="/brand/fv-wordmark-white-768.png" alt="Future Voices" width={150} height={55} />
         </Link>
 
         <div className="relative max-w-md">
